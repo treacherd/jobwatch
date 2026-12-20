@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Runs the job monitor every day at 17:05, as the logged-in user.
+  The Mac is woken at 17:00 separately by pmset (launchd cannot wake it):
+             sudo pmset repeat wake MTWRFSU 17:00:00
+  After the run, scripts/sleep_if_idle.sh sleeps the Mac if nobody is using it.
+
+  Install:   replace /PATH/TO/jobwatch below with the project folder, then
+             cp scripts/com.jobwatch.daily.plist ~/Library/LaunchAgents/
+             launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jobwatch.daily.plist
+  Remove:    launchctl bootout gui/$(id -u)/com.jobwatch.daily
+             rm ~/Library/LaunchAgents/com.jobwatch.daily.plist
+  Run now:   launchctl kickstart gui/$(id -u)/com.jobwatch.daily
+  If the Mac is asleep at 17:05, launchd runs the job when it next wakes.
+  If it is switched off or logged out, that day's run is skipped.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.jobwatch.daily</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/PATH/TO/jobwatch/scripts/scheduled.sh</string>
+    </array>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>17</integer>
+        <key>Minute</key>
+        <integer>5</integer>
+    </dict>
+    <key>StandardErrorPath</key>
+    <string>/PATH/TO/jobwatch/logs/launchd.err</string>
+    <key>LowPriorityIO</key>
+    <true/>
+    <key>Nice</key>
+    <integer>10</integer>
+</dict>
+</plist>

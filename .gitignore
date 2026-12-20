@@ -1,0 +1,8 @@
+.DS_Store
+
+# Collected data and caches: never commit
+data/
+.cache/
+__pycache__/
+*.log
+logs/

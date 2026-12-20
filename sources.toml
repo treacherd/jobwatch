@@ -1,0 +1,698 @@
+# Job feeds the monitor checks: about 80 organisations in lab automation,
+# AI for chemistry and materials, drug discovery, cheminformatics and lab
+# instrument vendors, chosen from a survey of the sector (those with a
+# verified public feed), then edited by hand.
+#
+# Fields: name, ats (platform), slug (the company's ID on it; Workday is
+# tenant/wdN/site), tier (1 = core of the sector, 2 = adjacent), optional search (Workday only:
+# keyword searches instead of paging every advert, for very large employers),
+# optional active = false to pause a source without losing its history.
+# ats = "page" (a company's own careers page) also takes: link, id, section,
+# title_strip, location. See jobwatch/adapters.py, page_list.
+
+# ---------------------------------------------------------------- company feeds
+[[source]]
+name = "AstraZeneca"
+ats = "workday"
+slug = "astrazeneca/wd3/Careers"
+active = false   # 2026-12-02: Workday's Cloudflare check blocks this feed; see "(careers site)" below
+tier = 1
+country = "UK"
+
+[[source]]
+name = "Automata"
+ats = "teamtailor"
+slug = "automata"
+tier = 1
+country = "UK"
+
+[[source]]
+name = "CuspAI"
+ats = "ashby"
+slug = "cuspai"
+tier = 1
+country = "UK"
+
+[[source]]
+name = "Evotec (incl. Cyprotex)"
+ats = "workday"
+slug = "evotecgroup/wd3/Evotec_Career_Site"
+tier = 1
+country = "Germany"
+
+[[source]]
+name = "Hamilton (Hamilton Bonaduz AG)"
+ats = "workday"
+slug = "hamilton/wd3/hamilton_jobs"
+tier = 1
+country = "Switzerland"
+
+[[source]]
+name = "Isomorphic Labs"
+ats = "greenhouse"
+slug = "isomorphiclabs"
+tier = 1
+country = "UK"
+
+[[source]]
+name = "Lonza"
+ats = "workday"
+slug = "lonza/wd3/Lonza_Careers"
+tier = 1
+country = "Switzerland"
+
+[[source]]
+name = "Recursion UK (formerly Exscientia)"
+ats = "greenhouse"
+slug = "recursionpharmaceuticals"
+tier = 1
+country = "UK"
+
+[[source]]
+name = "SPT Labtech"
+ats = "workable"
+slug = "spt-labtech"
+tier = 1
+country = "UK"
+
+[[source]]
+name = "Sygnature Discovery"
+ats = "teamtailor"
+slug = "careers.sygnaturediscovery.com"
+tier = 1
+country = "UK"
+
+[[source]]
+name = "Unchained Labs"
+ats = "greenhouse"
+slug = "unchainedlabs"
+tier = 1
+country = "US"
+
+[[source]]
+name = "Unilever R&D"
+ats = "workday"
+slug = "unilever/wd3/Unilever_Experienced_Professionals"
+active = false   # 2026-12-02: Workday's Cloudflare check blocks this feed; see "(careers site)" below
+tier = 1
+country = "UK"
+
+[[source]]
+name = "Adaptyv Bio"
+ats = "ashby"
+slug = "adaptyv"
+tier = 2
+country = "Switzerland"
+
+[[source]]
+name = "Agilent Technologies"
+ats = "workday"
+slug = "agilent/wd5/Agilent_Careers"
+tier = 2
+country = "US"
+
+[[source]]
+name = "Anthropic"
+ats = "greenhouse"
+slug = "anthropic"
+tier = 2
+country = "US"
+
+[[source]]
+name = "Arctoris"
+ats = "personio"
+slug = "arctorians"
+tier = 2
+country = "UK"
+
+[[source]]
+name = "Artificial Inc"
+ats = "ashby"
+slug = "artificial"
+tier = 2
+country = "US"
+
+[[source]]
+name = "Azenta"
+ats = "workday"
+slug = "azenta/wd1/AzentaJobs"
+tier = 2
+country = "US"
+
+[[source]]
+name = "Benchling"
+ats = "ashby"
+slug = "benchling"
+tier = 2
+country = "US"
+
+[[source]]
+name = "Biosero (BICO)"
+ats = "workday"
+slug = "bico/wd103/External"
+tier = 2
+country = "US"
+
+[[source]]
+name = "Dotmatics"
+ats = "greenhouse"
+slug = "dotmatics"
+tier = 2
+country = "US"
+
+[[source]]
+name = "Dunia Innovations"
+ats = "personio"
+slug = "dunia"
+tier = 2
+country = "Germany"
+
+[[source]]
+name = "GSK"
+ats = "workday"
+slug = "gsk/wd5/GSKCareers"
+active = false   # 2026-12-02: Workday's Cloudflare check blocks this feed; see "(careers site)" below
+tier = 2
+country = "UK"
+
+[[source]]
+name = "Iambic Therapeutics"
+ats = "ashby"
+slug = "iambic-therapeutics"
+tier = 2
+country = "US"
+
+[[source]]
+name = "IDBS (Danaher)"
+ats = "workday"
+slug = "danaher/wd1/DanaherJobs"
+active = false   # 2026-12-02: Workday's Cloudflare check blocks this feed; see "(careers site)" below
+tier = 2
+country = "US"
+# also covers: Danaher (Beckman Coulter, Molecular Devices, Cytiva, Leica, IDBS, Genedata), Beckman Coulter Life Sciences, Molecular Devices, Genedata
+
+[[source]]
+name = "LabGenius Therapeutics"
+ats = "teamtailor"
+slug = "labgenius"
+tier = 2
+country = "UK"
+
+[[source]]
+name = "Lila Sciences"
+ats = "greenhouse"
+slug = "lilasciences"
+tier = 2
+country = "US"
+
+[[source]]
+name = "Novartis"
+ats = "workday"
+slug = "novartis/wd3/Novartis_Careers"
+active = false   # 2026-12-02: Workday's Cloudflare check blocks this feed; see "(careers site)" below
+tier = 2
+country = "Switzerland"
+
+[[source]]
+name = "Orbital Industries (formerly Orbital Materials)"
+ats = "ashby"
+slug = "orbitalindustries"
+tier = 2
+country = "UK"
+
+[[source]]
+name = "Periodic Labs"
+ats = "ashby"
+slug = "periodic-labs"
+tier = 2
+country = "US"
+
+[[source]]
+name = "Radical AI"
+ats = "workable"
+slug = "radical-ai"
+tier = 2
+country = "US"
+
+[[source]]
+name = "Roche (pRED, Diagnostics)"
+ats = "workday"
+slug = "roche/wd3/roche-ext"
+active = false   # 2026-12-02: Workday's Cloudflare check blocks this feed; see "(careers site)" below
+tier = 2
+country = "Switzerland"
+
+[[source]]
+name = "Siegfried"
+ats = "workday"
+slug = "siegfried/wd103/external"
+tier = 2
+country = "Switzerland"
+
+[[source]]
+name = "Syngenta"
+ats = "smartrecruiters"
+slug = "SyngentaGroup"
+tier = 2
+country = "Switzerland"
+
+[[source]]
+name = "TetraScience"
+ats = "workable"
+slug = "tetrascience"
+tier = 2
+country = "US"
+
+[[source]]
+name = "Thermo Fisher Scientific"
+ats = "workday"
+slug = "thermofisher/wd5/ThermoFisherCareers"
+active = false   # 2026-12-02: Workday's Cloudflare check blocks this feed; see "(careers site)" below
+# Very large board: keyword searches instead of every advert
+search = ["automation", "application scientist", "field application", "chemist", "chemistry", "applications specialist"]
+tier = 2
+country = "US"
+
+[[source]]
+name = "Basecamp Research"
+ats = "ashby"
+slug = "basecamp-research"
+tier = 3
+country = "UK"
+
+[[source]]
+name = "Beyond Math"
+ats = "ashby"
+slug = "beyondmath"
+tier = 3
+country = "UK"
+
+[[source]]
+name = "Chai Discovery"
+ats = "ashby"
+slug = "chaidiscovery"
+tier = 3
+country = "US"
+
+[[source]]
+name = "Cradle"
+ats = "ashby"
+slug = "cradlebio"
+tier = 3
+country = "Netherlands"
+
+[[source]]
+name = "Dyno Therapeutics"
+ats = "greenhouse"
+slug = "dynotherapeutics"
+tier = 3
+country = "US"
+
+[[source]]
+name = "Generate:Biomedicines"
+ats = "greenhouse"
+slug = "generatebiomedicines"
+tier = 3
+country = "US"
+
+[[source]]
+name = "Genesis AI"
+ats = "ashby"
+slug = "genesis"
+tier = 3
+country = "US"
+
+[[source]]
+name = "Ginkgo Bioworks"
+ats = "greenhouse"
+slug = "ginkgobioworks"
+tier = 3
+country = "US"
+
+[[source]]
+name = "Healx"
+ats = "lever"
+slug = "healx"
+tier = 3
+country = "UK"
+
+[[source]]
+name = "Illumina"
+ats = "workday"
+slug = "illumina/wd1/illumina-careers"
+tier = 3
+country = "US"
+
+[[source]]
+name = "Insitro"
+ats = "ashby"
+slug = "insitro"
+tier = 3
+country = "US"
+
+[[source]]
+name = "Latent Labs"
+ats = "ashby"
+slug = "latentlabs"
+tier = 3
+country = "UK"
+
+[[source]]
+name = "Malvern Panalytical (Spectris)"
+ats = "workday"
+slug = "spectris/wd3/Spectris_Careers"
+tier = 3
+country = "UK"
+
+[[source]]
+name = "NVIDIA"
+ats = "workday"
+slug = "nvidia/wd5/NVIDIAExternalCareerSite"
+# Very large board: keyword searches instead of every advert
+search = ["chemistry", "drug discovery", "life sciences", "BioNeMo", "materials science"]
+tier = 3
+country = "US"
+
+[[source]]
+name = "OpenAI"
+ats = "ashby"
+slug = "openai"
+tier = 3
+country = "US"
+
+[[source]]
+name = "Pfizer"
+ats = "workday"
+slug = "pfizer/wd1/PfizerCareers"
+tier = 3
+country = "US"
+
+[[source]]
+name = "PhysicsX"
+ats = "greenhouse"
+slug = "physicsx"
+tier = 3
+country = "UK"
+
+[[source]]
+name = "PostEra"
+ats = "lever"
+slug = "postera"
+tier = 3
+country = "US"
+
+[[source]]
+name = "Relation Therapeutics"
+ats = "ashby"
+slug = "relationrx"
+tier = 3
+country = "UK"
+
+[[source]]
+name = "Sanofi"
+ats = "workday"
+slug = "sanofi/wd3/SanofiCareers"
+active = false   # 2026-12-02: Workday's Cloudflare check blocks this feed; see "(careers site)" below
+# Very large board: keyword searches instead of every advert
+search = ["automation", "application scientist", "field application", "chemist", "chemistry", "laboratory", "scientist"]
+tier = 3
+country = "France"
+
+[[source]]
+name = "Sartorius"
+ats = "workday"
+slug = "sartorius/wd3/sartoriuscareers"
+tier = 3
+country = "Germany"
+
+[[source]]
+name = "Varda Space Industries"
+ats = "greenhouse"
+slug = "vardaspace"
+tier = 3
+country = "US"
+
+[[source]]
+name = "Xaira Therapeutics"
+ats = "greenhouse"
+slug = "xairatherapeutics"
+tier = 3
+country = "US"
+
+
+# ---------------------------------------------------------------- added 2026-11-10
+# iCIMS portals (slug = portal name before .icims.com)
+
+[[source]]
+name = "Waters (international, incl. Wilmslow)"
+ats = "icims"
+slug = "internationalcareers-waters"
+tier = 1
+country = "US"
+
+[[source]]
+name = "Waters (US)"
+ats = "icims"
+slug = "uscareers-waters"
+tier = 3
+country = "US"
+
+[[source]]
+name = "Bruker (incl. Chemspeed, SciY)"
+ats = "icims"
+# Hub portal: gathers Bruker's US, German, international and Japanese portals
+slug = "worldwidecareers-bruker"
+tier = 1
+country = "US"
+
+# Careers pages (ats = "page"; slug = the page URL; see adapters.page_list)
+
+[[source]]
+name = "Chemify"
+ats = "page"
+slug = "https://www.chemify.io/careers"
+link = 'peoplehr\.net/Pages/JobBoard/Opening'
+id = 'v=([0-9a-f-]{36})'
+title_strip = '\s*View role$'
+location = "Glasgow, United Kingdom"
+tier = 1
+country = "UK"
+
+[[source]]
+name = "Nanoco"
+ats = "page"
+slug = "https://www.nanocotechnologies.com/careers/vacancies/"
+# Vacancies box (empty on 2026-11-10, so the advert layout is not yet known)
+section = ['class="pro-block block-vacancies"', 'swiper-pagination']
+location = "Runcorn, United Kingdom"
+tier = 1
+country = "UK"
+
+[[source]]
+name = "Concept Life Sciences"
+ats = "page"
+# Concept's careers page loads its job list from this file (hosted by their web
+# agency). If Concept changes agency, this URL is what breaks: re-check
+# https://www.conceptlifesciences.com/careers for the new feed.
+slug = "https://alexcreativecreative.github.io/cls-job-feed/jobs.html"
+card = 'class="career27_item"'
+card_title = 'job-card-title-col">(.*?)</div>\s*</div>'
+card_location = 'job-info-text">(.*?)</div>\s*</div>'
+link = 'peoplehr\.net/Pages/JobBoard/Opening'
+id = 'v=([0-9a-f-]{36})'
+location = "United Kingdom"
+tier = 1
+country = "UK"
+
+# Other platforms
+
+[[source]]
+name = "Johnson Matthey"
+ats = "workday"
+slug = "matthey/wd3/Ext_Career_Site"
+tier = 2
+country = "UK"
+
+[[source]]
+name = "CatSci"
+ats = "breezy"
+slug = "catsci-ltd"
+tier = 2
+country = "UK"
+
+[[source]]
+name = "Biorelate"
+ats = "pinpoint"
+slug = "biorelate"
+tier = 3
+country = "UK"
+
+# More careers pages (added 2026-11-10)
+
+[[source]]
+name = "Redx Pharma"
+ats = "page"
+slug = "https://www.redxpharma.com/contact-us/careers/"
+link = 'redxpharma\.com/careers/[^/]+/?$'
+title_strip = '^Find out more$'
+location = "Alderley Park, Cheshire, United Kingdom"
+tier = 3
+country = "UK"
+
+[[source]]
+name = "Lhasa Limited"
+ats = "page"
+slug = "https://www.lhasalimited.org/careers/"
+link = 'lhasalimited\.org/jobs/'
+title_strip = '^Explore opportunity$'
+title_location = '\(([^)]*?) based\)'
+location = "Leeds, United Kingdom"
+tier = 2
+country = "UK"
+
+[[source]]
+name = "CCDC (Cambridge Crystallographic Data Centre)"
+ats = "page"
+slug = "https://www.ccdc.cam.ac.uk/about-us/careers/open-vacancies/"
+card = 'class="blog-post'
+card_title = '<h2[^>]*>(.*?)</h2>'
+card_location = 'class="block font-light btn">(.*?)</span>'
+link = 'peoplehr\.net/Pages/JobBoard/Opening'
+id = 'v=([0-9a-f-]{36})'
+tier = 2
+country = "UK"
+
+[[source]]
+name = "CPI (Centre for Process Innovation)"
+ats = "page"
+slug = "https://www.uk-cpi.com/careers/jobs"
+card = 'data-framer-name="Job Card"'
+card_title = 'data-framer-name="Title \+ Badge Text"[^>]*>(?:<[^>]+>)*([^<]+)'
+link = '\./jobs/|/careers/jobs/'
+id = 'jobs/([a-z0-9-]+)'
+location = "United Kingdom"
+tier = 2
+country = "UK"
+
+# ---------------------------------------------------------------- careers sites
+# Added 2026-12-02. From that day Workday's Cloudflare "Security Check" refuses
+# the monitor for most Workday companies (HTTP 429 with cf-mitigated:
+# challenge). These companies' own careers sites publish every advert in a sitemap,
+# so the same adverts are read from there; their Workday entries are paused.
+# The URL gives the ID and title; the place comes from the advert page's
+# JobPosting data. Titles are rebuilt from the URL, so they are lower case and
+# lose punctuation.
+# locations = "all" (added 2026-12-03): open every advert's page once, not
+# just keyword matches, so the database knows where every advert is (for the
+# worldwide picture). Only keyword matches keep their full text. Pages are
+# spaced 2 s apart per site (HOST_DELAY in adapters.py; 4 s for Thermo
+# Fisher), at most MAX_LOCATIONS_PER_SOURCE a run; the backlog from before
+# this was filled by `python3 -m jobwatch.backfill`.
+
+[[source]]
+name = "Thermo Fisher Scientific (careers site)"
+ats = "sitemap"
+locations = "all"
+# Phenom site: a sitemap index of several files, every advert worldwide.
+slug = "https://jobs.thermofisher.com/global/en/sitemap_index.xml"
+link = '^https://jobs\.thermofisher\.com/global/en/job/R-\d+/'
+id = '/job/(R-\d+)/'
+title = '/job/R-\d+/([^/?#]+)'
+tier = 2
+country = "US"
+
+[[source]]
+name = "AstraZeneca (careers site)"
+ats = "sitemap"
+locations = "all"
+# Radancy site. The sitemap held exactly 500 adverts on 2026-12-02 against
+# about 1,250 on Workday, so it seems to list only the newest 500: an advert
+# "closed" here may just have dropped out of that window.
+slug = "https://careers.astrazeneca.com/sitemap.xml"
+link = '^https://careers\.astrazeneca\.com/job/'
+id = '/job/[^/]+/[^/]+/7684/(\d+)'
+title = '/job/[^/]+/([^/]+)/7684/'
+tier = 1
+country = "UK"
+
+[[source]]
+name = "Unilever (careers site)"
+ats = "sitemap"
+locations = "all"
+# Radancy site; same adverts as the Workday Experienced Professionals board
+# (299 against 288 on 2026-12-02).
+slug = "https://careers.unilever.com/en/sitemap.xml"
+link = '^https://careers\.unilever\.com/en/job/'
+id = '/job/[^/]+/[^/]+/34155/(\d+)'
+title = '/job/[^/]+/([^/]+)/34155/'
+tier = 1
+country = "UK"
+
+[[source]]
+name = "GSK (careers site)"
+ats = "sitemap"
+locations = "all"
+# Phenom site, one sitemap index per country and language; gb/en holds the
+# most. 790 adverts on 2026-12-02 against about 900 open on Workday the day
+# before: the UK ones missing from the sitemap that were tried return
+# "410 Gone" on the careers site, so it is what GSK publishes there.
+slug = "https://jobs.gsk.com/gb/en/sitemap_index.xml"
+link = '^https://jobs\.gsk\.com/gb/en/job/\d+/'
+id = '/job/(\d+)/'
+title = '/job/\d+/([^/?#]+)'
+tier = 2
+country = "UK"
+
+[[source]]
+name = "Roche (careers site)"
+ats = "sitemap"
+locations = "all"
+# Phenom site. The ID holds Workday's requisition number:
+# ROCHGLOBAL202608121301EXTERNALENGLOBAL is 202608-121301.
+slug = "https://careers.roche.com/global/en/sitemap_index.xml"
+link = '^https://careers\.roche\.com/global/en/job/ROCHGLOBAL'
+id = '/job/ROCHGLOBAL(\d{12})'
+title = '/job/ROCHGLOBAL\w+/([^/?#]+)'
+tier = 2
+country = "Switzerland"
+
+[[source]]
+name = "Sanofi (careers site)"
+ats = "sitemap"
+locations = "all"
+# Radancy site: the whole board, where the Workday entry used keyword
+# searches (322 open there against 1,148 here on 2026-12-02).
+slug = "https://jobs.sanofi.com/en/sitemap.xml"
+link = '^https://jobs\.sanofi\.com/en/job/'
+id = '/job/[^/]+/[^/]+/2649/(\d+)'
+title = '/job/[^/]+/([^/]+)/2649/'
+tier = 3
+country = "France"
+
+[[source]]
+name = "Novartis (careers site)"
+ats = "sitemap"
+locations = "all"
+# novartis.com's own sitemap (one file, mostly other pages). 1,177 adverts on
+# 2026-12-02: 840 of the 894 open on Workday the day before, plus about 240
+# in China that the Workday board didn't show. The URL slug may end in a
+# language code (-zh-cn, -de-de), which the title pattern drops.
+slug = "https://www.novartis.com/sitemap.xml"
+link = '^https://www\.novartis\.com/careers/career-search/job/details/req-\d+'
+id = '/details/req-(\d+)'
+title = '/details/req-\d+-([^/?#]+?)(?:-[a-z]{2}-[a-z]{2})?$'
+tier = 2
+country = "Switzerland"
+
+[[source]]
+name = "Danaher incl. IDBS (careers site)"
+ats = "sitemap"
+locations = "all"
+# Phenom site: every Danaher company's adverts, as the Workday board was
+# (1,478 here on 2026-12-02 against 1,543 open on Workday the day before).
+slug = "https://jobs.danaher.com/global/en/sitemap_index.xml"
+link = '^https://jobs\.danaher\.com/global/en/job/DANAGLOBAL'
+id = '/job/DANAGLOBAL(R\d+)'
+title = '/job/DANAGLOBAL\w+/([^/?#]+)'
+tier = 2
+country = "US"
