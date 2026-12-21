@@ -55,8 +55,10 @@ The database itself is not part of this repository.
 
 ## How it was made
 
-I specified, designed, reviewed and tested jobwatch; the code was written
-with Claude Code (AI-assisted development). [CLAUDE.md](CLAUDE.md) holds the
+I set out what jobwatch needed to do and directed Claude Code, which wrote
+the code and did most of the design work. I run it every day, check its
+output against the job boards, and decide what to fix or change when a source
+breaks or the data looks wrong. [CLAUDE.md](CLAUDE.md) holds the
 project's standing instructions and data notes, kept up to date as the
 design changed.
 
